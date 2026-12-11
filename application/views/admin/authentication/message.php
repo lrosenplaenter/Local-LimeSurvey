@@ -21,11 +21,13 @@
 
                     <!-- Form -->
                     <?php
-                    echo CHtml::form(
-                        ["admin/authentication/sa/forgotpassword"],
-                        'post',
-                        ['id' => 'forgotpassword', 'name' => 'forgotpassword']
-                    ); ?>
+                        <?php /* OFFLINE-APP-MOD: Disable forgot-password entrypoint in local offline build.
+                        echo CHtml::form(
+                            ["admin/authentication/sa/forgotpassword"],
+                            'post',
+                            ['id' => 'forgotpassword', 'name' => 'forgotpassword']
+                        ); ?>
+                        */ ?>
                     <div class="row login-content login-content-form">
                         <div class="col-12">
                             <?php
@@ -45,8 +47,9 @@
                                 eT('Continue'); ?></a>
                         </div>
                     </div>
-                    <?php
-                    echo CHtml::endForm(); ?>
+                        <?php /* OFFLINE-APP-MOD: End of disabled forgot-password form.
+                        echo CHtml::endForm(); ?>
+                        */ ?>
                 </div>
             </div>
         </div>

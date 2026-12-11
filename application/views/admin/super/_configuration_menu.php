@@ -261,12 +261,14 @@
                                 </a>
                             </li>
 
+                            <?php /* OFFLINE-APP-MOD: Hide plugins menu entry in local offline build.
                             <!-- Plugins -->
                             <li class="dropdown-item">
                                 <a href="<?php echo $this->createUrl("/admin/pluginmanager/sa/index"); ?>">
                                     <?php eT("Plugins"); ?>
                                 </a>
                             </li>
+                            */ ?>
 
                             <!-- Surveymenu Editor -->
                             <!-- Survey Menu -->
@@ -306,12 +308,14 @@
                             </a>
                         </li>
 
+                        <?php /* OFFLINE-APP-MOD: Hide ComfortUpdate menu entry in local offline build.
                         <!-- Comfort update -->
                         <li class="dropdown-item">
                             <a href="<?php echo $this->createUrl("admin/update"); ?>">
                                 <?php eT("ComfortUpdate"); ?>
                             </a>
                         </li>
+                        */ ?>
                     </ul>
                 </div>
                 <?php endif; ?>

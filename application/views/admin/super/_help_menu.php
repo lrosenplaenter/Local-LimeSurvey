@@ -1,4 +1,4 @@
-
+<?php /* OFFLINE-APP-MOD: Disable external help menu links in local offline build.
 <li class="nav-item dropdown">
     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" id="helpDropdown" aria-expanded="false" role="button">
         <!-- <i class="ri-question-fill"></i> -->
@@ -43,3 +43,4 @@
         </li>
     </ul>
 </li>
+*/ ?>

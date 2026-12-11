@@ -25,6 +25,11 @@ use LimeSurvey\Models\Services\SurveyAccessModeService;
  */
 class Tokens extends SurveyCommonAction
 {
+    private function isOfflineLocalModeEnabled()
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * Show token index page, handle token database
      * @param int $surveyid  The survey ID
@@ -200,6 +205,11 @@ class Tokens extends SurveyCommonAction
     public function bounceprocessing($iSurveyId)
     {
         $iSurveyId = (int) $iSurveyId;
+        if ($this->isOfflineLocalModeEnabled()) {
+            Yii::app()->session['flashmessage'] = gT('This feature is disabled in the local version.');
+            $this->getController()->redirect(array("/admin/tokens/sa/index/surveyid/{$iSurveyId}"));
+        }
+
         $survey = Survey::model()->findByPk($iSurveyId);
         if (!$survey->hasTokensTable) {
             eT("No survey participant list.");
@@ -1611,6 +1621,11 @@ class Tokens extends SurveyCommonAction
     public function email(int $iSurveyId)
     {
         $iSurveyId = (int) $iSurveyId;
+        if ($this->isOfflineLocalModeEnabled()) {
+            Yii::app()->session['flashmessage'] = gT('This feature is disabled in the local version.');
+            $this->getController()->redirect(array("/admin/tokens/sa/index/surveyid/{$iSurveyId}"));
+        }
+
         $aData = array();
         $survey = Survey::model()->findByPk($iSurveyId);
 
@@ -2867,6 +2882,11 @@ class Tokens extends SurveyCommonAction
     public function bouncesettings(int $iSurveyId)
     {
         $iSurveyId = (int) $iSurveyId;
+        if ($this->isOfflineLocalModeEnabled()) {
+            Yii::app()->session['flashmessage'] = gT('This feature is disabled in the local version.');
+            $this->getController()->redirect(array("/admin/tokens/sa/index/surveyid/{$iSurveyId}"));
+        }
+
         $survey = Survey::model()->findByPk($iSurveyId);
         if (!Permission::model()->hasSurveyPermission($iSurveyId, 'tokens', 'update')) {
             Yii::app()->session['flashmessage'] = gT("You do not have permission to access this page.");

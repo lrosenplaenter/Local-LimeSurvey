@@ -109,6 +109,11 @@ class Update extends DynamicSurveyCommonAction
             App()->setFlashMessage(gT('This function cannot be executed because demo mode is active.'), 'error');
             $this->getController()->redirect(App()->getController()->createUrl("/admin"));
         }
+
+        if ($this->blockOfflineUpdateAction(true)) {
+            return;
+        }
+
         $buttons = 1;
         $updateModel = new UpdateForm();
         $serverAnswer = $updateModel->getUpdateInfo($buttons);
@@ -130,6 +135,10 @@ class Update extends DynamicSurveyCommonAction
 
     public function managekey()
     {
+        if ($this->blockOfflineUpdateAction(true)) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             $buttons = 1;
             $updateModel = new UpdateForm();
@@ -163,6 +172,10 @@ class Update extends DynamicSurveyCommonAction
 
     public function manageSubmitkey()
     {
+        if ($this->blockOfflineUpdateAction(true)) {
+            return;
+        }
+
         $updateModel = new UpdateForm();
         $aData['updateKey'] = $updateKey = SettingGlobal::model()->findByPk('update_key');
 
@@ -231,6 +244,10 @@ class Update extends DynamicSurveyCommonAction
     {
         $this->requirePostRequest();
 
+        if ($this->blockOfflineUpdateAction(true)) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             SettingGlobal::model()->deleteByPk('update_key');
             App()->setFlashMessage('Your update key has been removed');
@@ -244,6 +261,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function getstablebutton()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         echo $this->getButtons("1");
     }
 
@@ -253,6 +274,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function getbothbuttons()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         echo $this->getButtons("1");
     }
 
@@ -265,6 +290,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function getwelcome()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             // We get the update key in the database. If it's empty, getWelcomeMessage will return subscription
             $updateKey = Yii::app()->getConfig("update_key");
@@ -284,6 +313,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function checkLocalErrors()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             // We use request rather than post, because this step can be called by url by displayComfortStep.js
             if (isset($_REQUEST['destinationBuild'])) {
@@ -309,6 +342,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function changeLog()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             // We use request rather than post, because this step can be called by url by displayComfortStep.js
             if (isset($_REQUEST['destinationBuild'])) {
@@ -341,6 +378,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function fileSystem()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             App()->session['update_changed_files'] = null;
             if (isset($_REQUEST['destinationBuild'])) {
@@ -374,6 +415,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function backup()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             if (App()->request->getPost('destinationBuild')) {
                 $destinationBuild = App()->request->getPost('destinationBuild');
@@ -412,6 +457,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function step4()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         $event = new CExceptionEvent($this, new Exception());  // Dummy line to preload CExceptionEvent class.
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             if (App()->request->getPost('destinationBuild')) {
@@ -468,6 +517,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function updateUpdater()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             if (App()->request->getPost('destinationBuild')) {
                 $destinationBuild = App()->request->getPost('destinationBuild');
@@ -509,6 +562,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function getnewkey()
     {
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             // We want to call the server to display the subscribe message
             // So if needed, we can display a specific html message (like we do for update to LTS with a free key)
@@ -525,6 +582,10 @@ class Update extends DynamicSurveyCommonAction
      */
     public function submitkey()
     {
+
+        if ($this->blockOfflineUpdateAction()) {
+            return;
+        }
 
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             if (App()->request->getPost('keyid')) {
@@ -593,6 +654,29 @@ class Update extends DynamicSurveyCommonAction
         App()->session['notificationstate'] = $state;
         return '1';
     }
+
+    private function isOfflineLocalModeEnabled()
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
+    private function blockOfflineUpdateAction($redirectToAdmin = false)
+    {
+        if (!$this->isOfflineLocalModeEnabled()) {
+            return false;
+        }
+
+        $message = gT('This feature is disabled in the local version.');
+        if ($redirectToAdmin) {
+            App()->setFlashMessage($message, 'error');
+            $this->getController()->redirect(App()->getController()->createUrl('/admin'));
+            return true;
+        }
+
+        $this->renderErrorString('offline_mode', $message);
+        return true;
+    }
+
     /**
      * this function render the update buttons
      * @param string $crosscheck

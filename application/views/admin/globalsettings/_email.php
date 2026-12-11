@@ -130,6 +130,7 @@
                 <?php eT("Send test email:"); ?>
             </label>
             <div class="">
+                <?php /* OFFLINE-APP-MOD: Disable send-test-email UI in local offline build.
                 <!-- TODO: is this needed? It looks like commented out? -->
                 <!--a href="<?php echo \Yii::app()->createUrl('admin/globalsettings', array("sa" => "sendTestEmail")); ?>" class="btn btn-primary btn-large"><?php eT("Send email"); ?></a-->
                 <button
@@ -139,10 +140,13 @@
                     data-href='<?= \Yii::app()->createUrl('admin/globalsettings', array("sa" => "sendTestEmailConfirmation")) ?>'>
                     <?php eT("Send email"); ?>
                 </button>
+                */ ?>
+                <div class="alert alert-warning mb-0"><?php eT('This feature is disabled in the local version.'); ?></div>
             </div>
         </div>
     </div>
 </div>
+<?php /* OFFLINE-APP-MOD: Disable send-test-email modal in local offline build.
 <div id="sendtestemail-confirmation-modal" class="modal fade" role="dialog">
     <div class="modal-dialog">
         <!-- the ajax loader -->
@@ -164,6 +168,7 @@
     </div>
 </div>
 </div>
+*/ ?>
 
 <?php if (Yii::app()->getConfig("demoMode") == true) : ?>
     <p><?php eT("Note: Demo mode is activated. Marked (*) settings can't be changed."); ?></p>

@@ -14,8 +14,10 @@
             <div class="login-panel">
                 <h1><?php eT("Administration"); ?></h1>
                 <p><?php eT("Recover your password"); ?></p>
+                <div class="alert alert-warning"><?php eT('This feature is disabled in the local version.'); ?></div>
 
                 <!-- Form -->
+                <?php /* OFFLINE-APP-MOD: Disable forgot-password form in local offline build.
                 <?php
                 echo CHtml::form(
                     array("admin/authentication/sa/forgotpassword"),
@@ -60,6 +62,7 @@
                 </div>
                 <?php
                 echo CHtml::endForm(); ?>
+                */ ?>
 
             </div>
         </div>

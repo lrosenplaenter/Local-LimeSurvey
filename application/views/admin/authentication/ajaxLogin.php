@@ -101,7 +101,9 @@
                             <?php
                             if (Yii::app()->getConfig("display_user_password_in_email") === true) {
                                 ?>
+                                <?php /* OFFLINE-APP-MOD: Disable forgot-password entrypoint in local offline build.
                                 <a href='<?php echo $this->createUrl("admin/authentication/sa/forgotpassword"); ?>'><?php eT("Forgot your password?"); ?></a><br />
+                                */ ?>
                                 <?php
                             }
                             ?>

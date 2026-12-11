@@ -23,6 +23,11 @@ use LimeSurvey\Menu\Menu;
  */
 class UpdateCheck extends PluginBase
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * Where to save plugin settings etc.
      * @var string
@@ -55,6 +60,10 @@ class UpdateCheck extends PluginBase
      */
     public function afterSuccessfulLogin()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            return;
+        }
+
         if (Permission::model()->hasGlobalPermission('superadmin')) {
             // NB: $nextCheck will be set to "now" if next_extension_update_check is empty.
             // Hence it needs to be initialised *before* today.
@@ -75,6 +84,10 @@ class UpdateCheck extends PluginBase
      */
     public function beforeControllerAction()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            return;
+        }
+
         $controller = $this->getEvent()->get('controller');
         $doUpdateCheckFlag = Yii::app()->session['do_extensions_update_check'];
 
@@ -97,6 +110,10 @@ class UpdateCheck extends PluginBase
      */
     public function beforePluginManagerMenuRender()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            return;
+        }
+
         $notificationUpdateUrl = Notification::getUpdateUrl();
         $event = $this->event;
         $event->append(
@@ -140,6 +157,10 @@ JS
      */
     public function checkAll()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            throw new CHttpException(403, gT('This feature is disabled in the local version.'));
+        }
+
         if (!Permission::model()->hasGlobalPermission('settings', 'read')) {
             throw new CHttpException(403, gT("You do not have permission to access this page."));
         }

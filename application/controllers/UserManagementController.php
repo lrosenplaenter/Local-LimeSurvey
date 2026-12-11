@@ -8,6 +8,11 @@ use LimeSurvey\Models\Services\UserManager;
  */
 class UserManagementController extends LSBaseController
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * @return array
      **/
@@ -1257,6 +1262,13 @@ class UserManagementController extends LSBaseController
             return $this->renderPartial(
                 'partial/error',
                 ['errors' => [gT("You do not have permission to access this page.")], 'noButton' => true]
+            );
+        }
+
+        if ($this->isOfflineLocalModeEnabled()) {
+            return $this->renderPartial(
+                'partial/error',
+                ['errors' => [gT('This feature is disabled in the local version.')], 'noButton' => true]
             );
         }
 

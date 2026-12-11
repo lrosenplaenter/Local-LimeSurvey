@@ -72,6 +72,7 @@
                     'type'  => 'separator',
                 ),
 
+                /* OFFLINE-APP-MOD: Disable token email invitation/reminder massive actions in local offline build.
                 // Download header
                 array(
 
@@ -122,6 +123,7 @@
                     // li element
                     'type'  => 'separator',
                 ),
+                */
 
                 // Central participant database header
                 array(

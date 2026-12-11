@@ -28,6 +28,11 @@
  */
 class Authentication extends SurveyCommonAction
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * Show login screen and parse login data
      * Will redirect or echo json depending on ajax call
@@ -303,6 +308,11 @@ class Authentication extends SurveyCommonAction
     public function forgotpassword()
     {
         $this->redirectIfLoggedIn();
+
+        if ($this->isOfflineLocalModeEnabled()) {
+            Yii::app()->setFlashMessage(gT('This feature is disabled in the local version.'), 'error');
+            Yii::app()->getController()->redirect(array('/admin'));
+        }
 
         if (!Yii::app()->request->getPost('action')) {
             $this->renderWrappedTemplate('authentication', 'forgotpassword');

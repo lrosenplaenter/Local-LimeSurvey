@@ -8,6 +8,11 @@ class UserGroupController extends LSBaseController
     /**
      * Run filters
      *
+        private function isOfflineLocalModeEnabled(): bool
+        {
+            return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+        }
+
      * @return array|void
      */
     public function filters()
@@ -461,6 +466,12 @@ class UserGroupController extends LSBaseController
     public function actionMailToAllUsersInGroup(int $ugid)
     {
         $ugid = sanitize_int($ugid);
+        if ($this->isOfflineLocalModeEnabled()) {
+            Yii::app()->user->setFlash('error', gT('This feature is disabled in the local version.'));
+            $this->redirect(App()->createUrl("userGroup/viewGroup", ['ugid' => $ugid]));
+            App()->end();
+        }
+
         $action = Yii::app()->request->getPost("action");
         $currentUserId = App()->getCurrentUserId();
         $userGroup = UserGroup::model()->findByPk($ugid);

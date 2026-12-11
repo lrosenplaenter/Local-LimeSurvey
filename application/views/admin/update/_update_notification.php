@@ -13,6 +13,7 @@
     $urlUpdateNotificationState = Yii::app()->createUrl("admin/update/sa/notificationstate");
 ?>
 
+<?php /* OFFLINE-APP-MOD: Disable ComfortUpdate notification banner in local offline build.
 <?php if (Yii::app()->session['notificationstate'] == 1) :?>
     <div class="col-12" id="update-container">
         <?php if ($security_update_available) :?>
@@ -53,3 +54,4 @@
         <?php endif;?>
     </div>
 <?php endif;?>
+*/ ?>

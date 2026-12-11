@@ -321,6 +321,9 @@ $config['ownerManageAllSurveysInGroup'] = true;
 
 $config['demoMode'] = false;
 
+// OFFLINE-APP-MOD: Global feature gate for local offline app builds.
+$config['offlineLocalMode'] = false;
+
 /**
 * Prefill the login mask using the parameters 'defaultuser' and  'default pass'. This works only if demo mode (demoMode) is activated.
 * Also a notice will be shown that the user knows that he can just login by using the Login button.

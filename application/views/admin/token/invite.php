@@ -11,6 +11,8 @@
     <h1 class="h3"><?php eT("Send email invitations"); ?></h1>
     <div class="row">
         <div class="col-12 content-right">
+            <div class="alert alert-warning"><?php eT('This feature is disabled in the local version.'); ?></div>
+            <?php /* OFFLINE-APP-MOD: Disable invitation email form UI in local offline build.
             <?php echo PrepareEditorScript(true, $this); ?>
             <div>
                 <?php if ($oSurvey->active != 'Y') : ?>
@@ -216,4 +218,5 @@ App()->getClientScript()->registerScript("Tokens:BindInviteView", "
             $('#sendinvitation').submit();
         })
 ", LSYii_ClientScript::POS_POSTSCRIPT);
+*/ ?>
 ?>

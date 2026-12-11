@@ -60,6 +60,7 @@ if ($tokenexists) {
     }
 
     if ($hasTokensUpdatePermission) {
+        /* OFFLINE-APP-MOD: Disable Invite & remind dropdown button in local offline build.
         $invRemDropDownItems = $this->renderPartial(
             '/surveyAdministration/partial/topbar_tokens/tokensInvRemDropdownItems',
             get_defined_vars(),
@@ -78,6 +79,7 @@ if ($tokenexists) {
                 'class' => 'btn btn-outline-secondary',
             ],
         ]);
+        */
 
         $this->widget(
             'ext.ButtonWidget.ButtonWidget',

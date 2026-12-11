@@ -25,6 +25,7 @@
     <div class="col-md-8"><?php echo $metadata->author; ?></div>
 </div>
 
+<?php /* OFFLINE-APP-MOD: Disable external plugin contact/documentation links in local offline build.
 <!-- Email -->
 <?php if (trim((string) $metadata->authorEmail) !== '') : ?>
     <div class="row mb-2">
@@ -46,6 +47,7 @@
         <div class="col-md-8"><a href="<?php echo CHtml::encode($metadata->documentationUrl); ?>" target="_blank" rel="noopener"><?php echo CHtml::encode($metadata->documentationUrl); ?></a></div>
     </div>
 <?php endif; ?>
+*/ ?>
 
 <!-- Version -->
 <div class="row mb-2">

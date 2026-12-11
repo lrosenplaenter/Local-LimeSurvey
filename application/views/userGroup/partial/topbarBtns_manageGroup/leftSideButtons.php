@@ -2,6 +2,7 @@
 
 /** @var int $userGroupId */
 /** @var bool $hasPermission */
+/* OFFLINE-APP-MOD: Disable user-group bulk email UI action in local offline build.
 if ($hasPermission) {
     $this->widget(
         'ext.ButtonWidget.ButtonWidget',
@@ -17,6 +18,7 @@ if ($hasPermission) {
         ]
     );
 }
+*/
 
 if ($hasPermission) {
     $this->widget(

@@ -26,6 +26,11 @@ use LimeSurvey\Libraries\FormExtension\Inputs\TextInput;
 */
 class GlobalSettings extends SurveyCommonAction
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * GlobalSettings Constructor
      * @param $controller
@@ -657,6 +662,12 @@ class GlobalSettings extends SurveyCommonAction
      */
     public function sendTestEmail()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            App()->setFlashMessage(gT('This feature is disabled in the local version.'), 'error');
+            $this->getController()->redirect(array("admin/globalsettings"));
+            return;
+        }
+
         $sSiteName = Yii::app()->getConfig('sitename');
 
         //Use the current user details for the default administrator name and email
@@ -719,6 +730,12 @@ class GlobalSettings extends SurveyCommonAction
      */
     public function sendTestEmailConfirmation()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            App()->setFlashMessage(gT('This feature is disabled in the local version.'), 'error');
+            $this->getController()->redirect(array("admin/globalsettings"));
+            return;
+        }
+
         $user = User::model()->findByPk(Yii::app()->session['loginID']);
         $aData = [
             'testEmail' => $user->email,

@@ -53,6 +53,7 @@ $questionEditor = $questionEditor ?? false;
 <!-- Footer -->
 <footer class="container-fluid footer d-flex flex-grow-1 flex-column justify-content-end text-end">
     <div>
+        <?php /* OFFLINE-APP-MOD: Disable outbound footer links and help button in local offline build.
         <a class="ls-link" data-bs-toggle="tooltip" title='<?php eT("Visit our website!"); ?>' href='https://community.limesurvey.org' target='_blank'>LimeSurvey Community Edition</a>
         <?php if (Permission::model()->hasGlobalPermission('superadmin', 'read')) { ?>
             <a class="ls-link" href="#modalSystemInformation" data-bs-toggle="modal" title="<?= gT("Get system information") ?>">
@@ -79,9 +80,19 @@ $questionEditor = $questionEditor ?? false;
                 'target' => '_blank'
             ],
         ]); ?>
+        */ ?>
+        <?php if (Permission::model()->hasGlobalPermission('superadmin', 'read')) { ?>
+            <a class="ls-link" href="#modalSystemInformation" data-bs-toggle="modal" title="<?= gT("Get system information") ?>">
+                <?php echo $versiontitle . "  " . $versionnumber . $buildtext; ?>
+            </a>
+        <?php } else { ?>
+            <?php echo $versiontitle . "  " . $versionnumber . $buildtext; ?>
+        <?php } ?>
     </div>
     <!-- Help button -->
+    <?php /* OFFLINE-APP-MOD: Disabled for offline local build.
     <?php $this->renderPartial('/admin/super/help_button_dropup', ['questionEditor' => $questionEditor]); ?>
+    */ ?>
 </footer>
 <div id="bottomScripts">
     <###end###>

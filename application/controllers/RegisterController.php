@@ -22,6 +22,11 @@
 */
 class RegisterController extends LSYii_Controller
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /* @var string : Default layout when using render : leave at bare actually : just send content */
     public $layout = 'survey';
     /* @var string the template name to be used when using layout */
@@ -303,6 +308,15 @@ class RegisterController extends LSYii_Controller
      */
     public function sendRegistrationEmail($iSurveyId, $iTokenId)
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            $aSurveyInfo = getSurveyInfo($iSurveyId, App()->language);
+            $aMessage = array();
+            $aMessage['mail-thanks'] = gT("Thank you for registering to participate in this survey.");
+            $aMessage['mail-message-error'] = gT('This feature is disabled in the local version.');
+            $aMessage['mail-contact'] = sprintf(gT("Survey administrator %s (%s)"), $aSurveyInfo['adminname'], $aSurveyInfo['adminemail']);
+            $this->sMessage = $this->renderPartial('/survey/system/message', array('aMessage' => $aMessage), true);
+            return true;
+        }
 
         $sLanguage = App()->language;
         $aSurveyInfo = getSurveyInfo($iSurveyId, $sLanguage);

@@ -25,6 +25,7 @@ $aActionsArray = array(
             'sModalTitle'   => gT('Delete user'),
             'htmlModalBody' => gT('Are you sure you want to delete the selected user?'),
         ),
+        /* OFFLINE-APP-MOD: Disable resend-login-data massive action in local offline build.
         // ResendLoginData
         array(
             'type'          => 'action',
@@ -41,6 +42,7 @@ $aActionsArray = array(
             'sModalTitle'   => gT('Resend login data'),
             'htmlModalBody' => gT('Are you sure you want to reset and resend selected users login data?'),
         ),
+        */
         // Mass EditnderPartial('/userManagement/massiveAction/_updatepermissions', [], true)
         array(
             'type'              => 'action',

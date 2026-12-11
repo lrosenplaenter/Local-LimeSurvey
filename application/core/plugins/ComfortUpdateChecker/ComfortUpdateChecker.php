@@ -12,6 +12,11 @@
 
 class ComfortUpdateChecker extends PluginBase
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     protected $storage = 'DbStorage';
 
     protected static $description = 'Update Checker for Comfort Update users';
@@ -50,6 +55,10 @@ class ComfortUpdateChecker extends PluginBase
      */
     public function beforeAdminMenuRender()
     {
+        if ($this->isOfflineLocalModeEnabled()) {
+            return;
+        }
+
         $oEvent = $this->getEvent();
 
         //Register css and js script

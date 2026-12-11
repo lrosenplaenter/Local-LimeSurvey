@@ -5,6 +5,11 @@
  */
 class FailedEmailController extends LSBaseController
 {
+    private function isOfflineLocalModeEnabled(): bool
+    {
+        return (bool) Yii::app()->getConfig('offlineLocalMode', false);
+    }
+
     /**
      * this is part of renderWrappedTemplate implement in old responses.php
      *
@@ -82,6 +87,26 @@ class FailedEmailController extends LSBaseController
         $surveyId = (int)sanitize_int(App()->request->getParam('surveyid'));
         if (!$surveyId) {
             throw new CHttpException(403, gT("Invalid survey ID"));
+        }
+
+        // OFFLINE-APP-MOD: Block resend in local offline build and return response shapes expected by UI.
+        if ($this->isOfflineLocalModeEnabled()) {
+            $message = gT('This feature is disabled in the local version.');
+            $items = json_decode(App()->request->getParam('sItems', ''));
+            if ($items) {
+                return $this->renderPartial('partials/modal/resend_result_body', [
+                    'successfullEmailCount' => 0,
+                    'failedEmailCount' => 0,
+                    'additionalMessage' => $message,
+                ]);
+            }
+
+            return $this->renderPartial('/admin/super/_renderJson', [
+                'data' => [
+                    'success' => false,
+                    'message' => $message,
+                ]
+            ]);
         }
 
         global $thissurvey;

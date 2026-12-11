@@ -1,5 +1,6 @@
 <!-- Invite & remind menu -->
 <ul class="dropdown-menu" role="menu" aria-labelledby="ls-inv-rem-button">
+    <?php /* OFFLINE-APP-MOD: Disable invite/reminder/bounce UI actions in local offline build.
     <?php if ($hasTokensUpdatePermission) : ?>
         <!-- Send email invitation -->
         <li role="none">
@@ -67,4 +68,5 @@
             <?php eT("Bounce settings"); ?>
         </a>
     </li>
+    */ ?>
 </ul>

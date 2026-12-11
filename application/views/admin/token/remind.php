@@ -10,6 +10,8 @@
     <h1 class="h3"><?php eT("Send email reminder"); ?></h1>
     <div class="row">
         <div class="col-12 content-right">
+            <div class="alert alert-warning"><?php eT('This feature is disabled in the local version.'); ?></div>
+            <?php /* OFFLINE-APP-MOD: Disable reminder email form UI in local offline build.
             <?php echo PrepareEditorScript(true, $this); ?>
 
             <?php if ($thissurvey['active'] != 'Y') : ?>
@@ -235,4 +237,5 @@
             $('#sendreminder').submit();
         })
 ", LSYii_ClientScript::POS_POSTSCRIPT);
+        */ ?>
         ?>

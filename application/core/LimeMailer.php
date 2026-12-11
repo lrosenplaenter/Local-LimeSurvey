@@ -646,6 +646,11 @@ class LimeMailer extends PHPMailer
             $this->setError(gT('Email was not sent because demo-mode is activated.'));
             return false;
         }
+        // OFFLINE-APP-MOD: Disable all outbound email delivery in local offline build.
+        if (Yii::app()->getConfig('offlineLocalMode', false)) {
+            $this->setError(gT('Email was not sent because this feature is disabled in the local version.'));
+            return false;
+        }
         if (!empty($this->rawSubject)) {
             $this->Subject = $this->doReplacements($this->rawSubject);
         }
@@ -688,6 +693,11 @@ class LimeMailer extends PHPMailer
             $this->setError(gT('Email was not sent because demo-mode is activated.'));
             return false;
         }
+        // OFFLINE-APP-MOD: Disable all outbound email delivery in local offline build.
+        if (Yii::app()->getConfig('offlineLocalMode', false)) {
+            $this->setError(gT('Email was not sent because this feature is disabled in the local version.'));
+            return false;
+        }
         // Remove any previously set value first: this mailer instance can be reused across several
         // recipients in a loop, and addCustomHeader() alone would keep stacking duplicate headers.
         $this->clearCustomHeader("X-messagetype");
@@ -717,6 +727,11 @@ class LimeMailer extends PHPMailer
     {
         if (Yii::app()->getConfig('demoMode')) {
             $this->setError(gT('Email was not sent because demo-mode is activated.'));
+            return false;
+        }
+        // OFFLINE-APP-MOD: Disable all outbound email delivery in local offline build.
+        if (Yii::app()->getConfig('offlineLocalMode', false)) {
+            $this->setError(gT('Email was not sent because this feature is disabled in the local version.'));
             return false;
         }
         try {

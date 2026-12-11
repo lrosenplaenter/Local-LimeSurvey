@@ -209,6 +209,7 @@ class FailedEmail extends LSActiveRecord
         $permission_responses_read = Permission::model()->hasSurveyPermission($this->surveyid, 'responses', 'read');
 
         $dropdownItems = [];
+        /* OFFLINE-APP-MOD: Disable failed-email resend action in local offline build.
         $dropdownItems[] = [
             'title'            => gT('Resend'),
             'linkClass'        => 'failedemail-action-modal-open',
@@ -219,6 +220,7 @@ class FailedEmail extends LSActiveRecord
             ],
             'enabledCondition' => $permission_responses_update,
         ];
+        */
         $dropdownItems[] = [
             'title'            => gT('Email content'),
             'linkClass'        => 'failedemail-action-modal-open',

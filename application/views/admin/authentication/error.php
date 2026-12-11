@@ -5,6 +5,8 @@
         <p>
             <a class="btn btn-lg btn-primary" href="<?php echo $this->createUrl("admin/"); ?>" role="button"><?php eT("OK"); ?></a>
             <a class="btn btn-lg btn-outline-secondary"  href='<?php echo $this->createUrl("/admin/authentication/sa/login"); ?>'><?php eT("Try again"); ?></a><br />
-            <a class="btn btn-lg btn-outline-secondary"  href='<?php echo $this->createUrl("/admin/authentication/sa/forgotpassword"); ?>'><?php eT("Forgot your password?"); ?></a><br />            
+            <?php /* OFFLINE-APP-MOD: Disable forgot-password entrypoint in local offline build.
+            <a class="btn btn-lg btn-outline-secondary"  href='<?php echo $this->createUrl("/admin/authentication/sa/forgotpassword"); ?>'><?php eT("Forgot your password?"); ?></a><br />
+            */ ?>
         </p>
 </div>

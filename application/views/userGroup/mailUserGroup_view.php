@@ -5,6 +5,10 @@
 <div class="col-12 list-surveys">
 
     <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="alert alert-warning"><?php eT('This feature is disabled in the local version.'); ?></div>
+        </div>
+        <?php /* OFFLINE-APP-MOD: Disable user-group mail form in local offline build.
         <?php echo CHtml::form(
             ["userGroup/MailToAllUsersInGroup/ugid/{$ugid}"],
             'post',
@@ -26,5 +30,6 @@
         <input type='hidden' name='action' value='mailsendusergroup'/>
         <input type='hidden' name='ugid' value='<?php echo $ugid; ?>'/>
         <?php echo CHtml::endForm() ?>
+        */ ?>
     </div>
 </div>

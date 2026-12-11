@@ -22,6 +22,7 @@ if ($showUpload) {
     );
 }
 
+/* OFFLINE-APP-MOD: Disable scan-files and plugin-provided remote menu buttons in local offline build.
 if ($scanFilesUrl !== null) {
     $this->widget(
         'ext.ButtonWidget.ButtonWidget',
@@ -60,3 +61,4 @@ foreach ($extraMenus as $menuIndex => $menu) {
         ]
     );
 }
+*/

@@ -63,6 +63,43 @@ return array(
         // LimeSurvey developers: Set this to 2 to additionally display STRICT PHP error messages and put MySQL in STRICT mode and get full access to standard themes
         'debug' => 0,
         'debugsql' => 0, // Set this to 1 to enanble sql logging, only active when debug = 2
+        // OFFLINE-APP-MOD: Disable internet-dependent features for local offline app build.
+        'offlineLocalMode' => true,
+        // OFFLINE-APP-MOD: Do not perform automatic ComfortUpdate checks.
+        'updatecheckperiod' => 0,
+        // OFFLINE-APP-MOD: Disable update-check plugins that call remote endpoints.
+        'usePluginWhitelist' => true,
+        'pluginWhitelist' => [
+            'AuditLog',
+            'Authdb',
+            'AuthLDAP',
+            'AuthOIDC',
+            'AuthSaml',
+            'Authwebserver',
+            'AzureOAuthSMTP',
+            'CkEditorExtender',
+            'ComfortUpdateChecker',
+            'Demo',
+            'Direct',
+            'ExportR',
+            'ExpressionManagerStartUpWarning',
+            'FileUploadCommentValidation',
+            'FunctionStatic',
+            'GoogleOAuthSMTP',
+            'GoogleTranslate',
+            'LimeSurveyStatistics',
+            'MailTester',
+            'PasswordRequirement',
+            'Piwik',
+            'ReactEditor',
+            'TwoFactorAdminLogin',
+            'TwoFactorAdminLoginWithEmail',
+            'UpdateCheck',
+            'WhiteLabel',
+            'XmlRpcRenderer',
+            'YiiProfiler',
+        ],
+        'corePluginBlacklist' => ['UpdateCheck', 'ComfortUpdateChecker'],
         // 'force_xmlsettings_for_survey_rendering' => true, // Uncomment if you want to force the use of the XML file rather than DB (for easy theme development)
         // 'use_asset_manager'=>true, // Uncomment if you want to use debug mode and asset manager at the same time
         // Update default LimeSurvey config here
