@@ -35,17 +35,16 @@ jobs:
             --exclude='tests/' \
             --exclude='application/tests/' \
             --exclude='docs/' \
-            --exclude='node_modules/' \
-            --exclude='editor/src/' \
-            --exclude='editor/__mocks__/' \
-            --exclude='editor/scripts/' \
-            --exclude='editor/public/' \
-            --exclude='editor/node_modules/' \
-            --exclude='editor/*.cjs' \
-            --exclude='editor/rsbuild.config.js' \
-            --exclude='editor/jsconfig.json' \
-            --exclude='editor/package.json' \
-            --exclude='editor/README.md' \
+            --exclude='/editor/src/' \
+            --exclude='/editor/__mocks__/' \
+            --exclude='/editor/scripts/' \
+            --exclude='/editor/public/' \
+            --exclude='/editor/node_modules/' \
+            --exclude='/editor/*.cjs' \
+            --exclude='/editor/rsbuild.config.js' \
+            --exclude='/editor/jsconfig.json' \
+            --exclude='/editor/package.json' \
+            --exclude='/editor/README.md' \
             --exclude='phpunit.xml' \
             --exclude='psalm*.xml' \
             --exclude='phpcs.ruleset.xml' \
@@ -65,11 +64,12 @@ jobs:
           # Ensure required runtime directories exist
           mkdir -p "$STAGE_DIR/tmp/runtime" "$STAGE_DIR/tmp/assets" "$STAGE_DIR/tmp/upload" "$STAGE_DIR/upload/surveys" "$STAGE_DIR/application/logs"
 
-          # Verify essential entrypoints exist
+          # Verify essential entrypoints & runtime assets exist
           test -f "$STAGE_DIR/index.php"
           test -f "$STAGE_DIR/application/commands/console.php"
           test -f "$STAGE_DIR/application/config/config-sample-mysql.php"
           test -d "$STAGE_DIR/vendor"
+          test -f "$STAGE_DIR/node_modules/jquery/dist/jquery.min.js"
 
       - name: Create release archive
         run: |
