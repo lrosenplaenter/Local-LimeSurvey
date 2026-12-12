@@ -29,12 +29,12 @@ jobs:
           mkdir -p "$STAGE_DIR"
 
           rsync -a \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='dist/' \
-            --exclude='tests/' \
-            --exclude='application/tests/' \
-            --exclude='docs/' \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/dist/' \
+            --exclude='/tests/' \
+            --exclude='/application/tests/' \
+            --exclude='/docs/' \
             --exclude='/editor/src/' \
             --exclude='/editor/__mocks__/' \
             --exclude='/editor/scripts/' \
@@ -45,20 +45,20 @@ jobs:
             --exclude='/editor/jsconfig.json' \
             --exclude='/editor/package.json' \
             --exclude='/editor/README.md' \
-            --exclude='phpunit.xml' \
-            --exclude='psalm*.xml' \
-            --exclude='phpcs.ruleset.xml' \
-            --exclude='phpci.yml' \
-            --exclude='CONTRIBUTING.md' \
-            --exclude='SECURITY.md' \
-            --exclude='open-api-gen.php' \
-            --exclude='gulpfile.js' \
-            --exclude='manifest.yml' \
-            --exclude='publiccode.yml' \
-            --exclude='package.json' \
-            --exclude='composer.json' \
-            --exclude='composer.lock' \
-            --exclude='application/config/config.php' \
+            --exclude='/phpunit.xml' \
+            --exclude='/psalm*.xml' \
+            --exclude='/phpcs.ruleset.xml' \
+            --exclude='/phpci.yml' \
+            --exclude='/CONTRIBUTING.md' \
+            --exclude='/SECURITY.md' \
+            --exclude='/open-api-gen.php' \
+            --exclude='/gulpfile.js' \
+            --exclude='/manifest.yml' \
+            --exclude='/publiccode.yml' \
+            --exclude='/package.json' \
+            --exclude='/composer.json' \
+            --exclude='/composer.lock' \
+            --exclude='/application/config/config.php' \
             ./ "$STAGE_DIR/"
 
           # Ensure required runtime directories exist
