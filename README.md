@@ -1,87 +1,91 @@
-<div id="top"></div>
-<p align="center">
-<img src="https://www.limesurvey.org/images/limesurvey/svg/logo_limesurvey_head.svg" width="400" alt='LimeSurvey Logo' />
-</p>
+# Local-LimeSurvey
 
-# LimeSurvey: The world’s #1 open-source survey platform 
-It's what we love and do best since 2006...
+**Local-LimeSurvey** is a modified, offline-capable fork of
+[LimeSurvey](https://limesurvey.org/) (upstream **version 7.9.0**, DB version 718,
+by the [LimeSurvey Project Team](https://community.limesurvey.org/)) prepared for
+embedding into the [SurveyStation](https://github.com/lrosenplaenter/SurveyStation)
+desktop application.
 
-🌐 [Website](https://www.limesurvey.org) · 🔮 [Demo](https://demo.limesurvey.org/admin) · 📚 [Documentation](https://www.limesurvey.org/manual) · ⚙️ [Request a feature](https://bugs.limesurvey.org) · 🐛 [Report a bug](https://bugs.limesurvey.org) · 🗨️ [Forums](https://forums.limesurvey.org) · 🗨️ [Discord](https://discord.gg/DEjguXn)
+> **License:** This project is licensed under **GPL-2.0-or-later**, the same license
+> as upstream LimeSurvey. It is a *modified version* of LimeSurvey and therefore keeps
+> the upstream copyright notices and license obligations. See [`LICENSE`](LICENSE) and
+> the per-file copyright headers. A summary of the modifications is in
+> [`OFFLINE-MODS.md`](OFFLINE-MODS.md).
 
-[LimeSurvey](https://www.limesurvey.org) is a free and open-source online survey platform used by businesses of all sizes, professionals, academic institutions, teachers, students, governments, financial institutes, and [Anja](https://www.linkedin.com/in/anja-meinders-ba3b29213/) from HR (who is hiring and looking for a **DevOps** and **Technical Support Engineer/Developer**  – [drop her a Lime…](https://www.linkedin.com/in/anja-meinders-ba3b29213/)) in 80+ countries worldwide. It offers features like conditional logic, question branching, customizable templates, multilingual support, and GDPR compliance.
+## Purpose
 
-## 🌟 Why LimeSurvey?
+SurveyStation ships a fully **local, private and offline** survey platform in a single
+desktop app: portable PHP, portable MariaDB and this LimeSurvey build run on
+`127.0.0.1` only. To make that work, everything that needs an internet connection or
+outbound e-mail has been disabled (see `OFFLINE-MODS.md`):
 
-LimeSurvey is perfect for you if you are...
+- ✉️ **Outbound e-mail** (SMTP) – blocked at the mailer level
+- 🔔 **User registration / token / password-reset e-mails** – disabled
+- ⬆️ **Automatic update checks** – disabled
+- 🌐 **Remote links & plugin downloads** – disabled (plugin whitelist enforced)
 
-- 📊 Gathering feedback from customers, employees, or stakeholders
-- 🎓 Conducting academic research or field studies
-- 🌍 Running multilingual surveys for global audiences
-- 🔐 Prioritizing privacy and GDPR compliance in data collection
-- 🛠 Needing customizable, flexible survey platform for various projects
-- 🚀 Scaling surveys for startups, mid-sized businesses, or large organizations
-- 🎯 Looking for an open-source solution with no vendor lock-in
+All other LimeSurvey features (surveys, analysis, export, themes, editors) work
+unchanged. Backend, controller, config, and plugin restrictions (13 PHP files) are
+gated by the `offlineLocalMode` config flag, while the affected admin/login/token
+UI views and the `FailedEmail` resend action (22 PHP files) are commented out
+directly in the source with `OFFLINE-APP-MOD` comments.
 
-## 🚀 Features
+## Repository layout (what ships, what doesn't)
 
-- ✅ **Unlimited surveys**
-- ✅ **Unlimited questions**
-- ✅ **30+ question types**
-- ✅ **900+ survey templates**
-- ✅ **Easy LimeSurvey editor**
-- ✅ **On-brand surveys** (fonts, colors, logo, CSS, JavaScript)
-- ✅ **Multilingual surveys** (80+ languages)
-- ✅ **Skip logic and question branching**
-- ✅ **Easy survey sharing** (via public link, QR code, socials)
-- ✅ **Closed access mode** (via personal link, invite-only)
-- ✅ **Responses & statistics**
-- ✅ **Advanced data analysis tools**
-- ✅ **RemoteControl API** (via XML-RPC / JSON-RPC)
-- ✅ **Google Analytics**
-- ✅ **Data security & anonymization**
-- ✅ **Two-factor** authentication
-- ✅ **GDPR compliance** and strong data security
-- ✅ **WCAG 2.0 compliance** 🌐💚
-- ✅ **Plugins** (questions themes, survey themes, audit log, ExportR, ExportSTATAxml, AuthCAS ...)
-- ✅ **Integrations** (SAML, LDAP, SURFconext, Remote Control, REST API ...)
-- ✅ **And much more ...**
+This repository is **not** a development checkout of LimeSurvey. It is a
+**runtime-ready distribution**:
 
-##  Installation
-⬇️ **Stable Release**: We recommend downloading the [latest stable version](https://community.limesurvey.org/downloads/) for optimal reliability and performance.
+- Runtime dependencies are **vendored in the repo** so no `composer install` /
+  `npm install` is needed:
+  - `vendor/` (PHP, runtime packages only)
+  - `node_modules/` (curated frontend dist slices LimeSurvey serves directly)
+  - `editor/build/` (pre-built React question editor)
+  - `assets/packages/*/build*` (pre-built admin/sidepanel assets)
+- Upstream CI, test suites, documentation and dev-only build tooling have been
+  removed.
+- `.github/workflows/release.yml` is the only workflow: on a version tag it assembles
+  the clean out-of-the-box archive and publishes it as a GitHub release.
 
-⚠️ **Repository**:  You can also access the development repository. Be aware that it may contain versions that are not fully tested.
+> There is intentionally **no** `composer.json`, root `package.json` or `phpunit.xml`
+> in this fork.
 
-## Requirements
+## Releases & versioning
 
-### Minimal
-- Apache ≥ 2.4, nginx ≥ 1.1, or any PHP-ready web server
-- PHP ≥ 8.1.29 with mbstring and PDO drivers
-- MySQL ≥ 8.0, PostgreSQL ≥ 14, MariaDB ≥ 10.3.38, or MSSQL ≥ 2019
+- While the project is under active development, work happens on the **`dev`**
+  branch and releases are published as **SemVer prereleases** from tags, e.g.
+  `v1.0.0-dev.4-ls7.9.0` (the `-ls…` suffix records the upstream LimeSurvey base).
+- Tagging a `v*` tag triggers the release workflow, which publishes
+  `local-limesurvey-<tag>.zip`.
+- SurveyStation downloads a pinned release tag (see
+  `SurveyStation/scripts/setup.js → LIMESURVEY_RELEASE_TAG`).
+- A promotion to `main` / stable tags will happen once the app is considered done.
 
-### Recommended
-- Latest nginx version
-- Latest PHP version with php-fpm, mbstring, gd2, imap, ldap, zip, zlib, and database drivers
-- Latest MariaDB or MySQL version
+## Installation (manual, for testing)
 
-## ☁️ You don’t want to host yourself? Let us do it for you!
-Skip the technical setup and focus on creating and analyzing surveys. With our hosted SaaS, you get a fast, easy-to-use online survey platform that ensures security and complies with privacy regulations like GDPR. We take care of all the hosting and maintenance, so you don’t have to worry about it and can scale away: 
-👉 [Create free online survey](https://www.limesurvey.org/)!
+```
+1. Extract the release zip (or use this checkout) as your PHP document root.
+2. Provide a MySQL/MariaDB on 127.0.0.1 and a writable tmp/ & upload/ directory.
+3. Either run the web installer, or copy
+   application/config/config-sample-mysql.php to application/config/config.php
+   and run:
+       php application/commands/console.php install <user> <pass> <fullname> <email>
+4. Point a web server (or `php -S 127.0.0.1:8080`) at the document root.
+```
 
-## ❤️ Join the community
+In SurveyStation these steps are automated during the first-run setup wizard.
 
-- ⭐ Show your support and star this repo now
-- 💬 Join the discussion in our [forums](https://forums.limesurvey.org)
-- 🐛 Submit [bugs](https://bugs.limesurvey.org) and [feature requests](https://bugs.limesurvey.org)
-- 🔗 Follow us on [LinkedIn](https://www.linkedin.com/company/limesurvey)
-- 💬 Join our [Discord](https://discord.gg/DEjguXn)
-- 🦸 Make [contributions](https://www.limesurvey.org/manual/How_to_join_the_LimeSurvey_project_team) or [join the LimeSurvey project team](https://www.limesurvey.org/manual/How_to_join_the_LimeSurvey_project_team)
+## Upstream
 
-## All Thanks to our contributors
-<a href="https://github.com/limesurvey/limesurvey/graphs/contributors">
+- Website: <https://www.limesurvey.org>
+- Community / forum: <https://community.limesurvey.org>
+- Upstream source: <https://github.com/LimeSurvey/LimeSurvey>
+- Credits: see the per-file copyright headers throughout this code base
+  (preserved from upstream LimeSurvey).
 
-<img src="https://contrib.rocks/image?repo=limesurvey/limesurvey&max=1000" />
-  
-## License
-LimeSurvey is licensed under [GPL v2.0, with the option to use any later GPL version](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html). Pictures and the LimeSurvey Logo are registered trademarks of LimeSurvey GmbH, based in Hamburg, Germany.
+## Local modifications
 
-<p align="right"><a href="#top">🔼 Back to top</a></p>
+Full, per-file list of the offline adaptations: see
+[`OFFLINE-MODS.md`](OFFLINE-MODS.md). All 35 modified PHP files can be located in
+the source via the `OFFLINE-APP-MOD` comment marker (26 files) and/or the
+`offlineLocalMode` configuration gate (13 files, 9 of which do not carry an
+`OFFLINE-APP-MOD` comment).

@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        # Pinned to actions/checkout v4.4.0 (SHA) for reproducibility
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       - name: Determine release tag
         id: meta
@@ -64,8 +65,9 @@ jobs:
           # Ensure required runtime directories exist
           mkdir -p "$STAGE_DIR/tmp/runtime" "$STAGE_DIR/tmp/assets" "$STAGE_DIR/tmp/upload" "$STAGE_DIR/upload/surveys" "$STAGE_DIR/application/logs"
 
-          # Verify essential entrypoints & runtime assets exist
+          # Verify essential entrypoints, runtime assets & GPL license exist
           test -f "$STAGE_DIR/index.php"
+          test -f "$STAGE_DIR/LICENSE"
           test -f "$STAGE_DIR/application/commands/console.php"
           test -f "$STAGE_DIR/application/config/config-sample-mysql.php"
           test -d "$STAGE_DIR/vendor"
